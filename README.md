@@ -92,6 +92,9 @@ SERVER_PUBLIC_URL=http://localhost:3000
 npm run prod
 ```
 
+## Acknowledgements
+This project was heavily inspired by [ABCxFF's Archive Man](https://github.com/abcxff/archive-man).
+
 ## Disclaimer
 Archive Man is under active development. Bugs, performance issues, and incomplete functionality are expected. Improvements and additional features are being developed continuously.
 
