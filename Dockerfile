@@ -18,5 +18,4 @@ COPY --from=build /app/dist ./dist
 COPY --from=build /app/public ./public
 COPY --from=build /app/database ./database
 
-EXPOSE 3000
 CMD ["npm", "run", "start"]
