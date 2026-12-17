@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta property="og:site_title" content="Archive Man">
+        <meta property="og:title" content="Archive Man">
+        <meta property="og:description" content="Browse archived server content.">
+        <meta property="og:type" content="website">
+
+        <link rel="stylesheet" href="/styles/fonts.css">
+        <link rel="stylesheet" href="/styles/base.css">
+        <link rel="stylesheet" href="/styles/icons.css">
+        <link rel="stylesheet" href="/styles/layout.css">
+
+        <link rel="stylesheet" href="/styles/topbar.css">
+        <link rel="stylesheet" href="/styles/header.css">
+        <link rel="stylesheet" href="/styles/accessories.css">
+        <link rel="stylesheet" href="/styles/channel.css">
+        <link rel="stylesheet" href="/styles/content.css">
+        <link rel="stylesheet" href="/styles/embed.css">
+        <link rel="stylesheet" href="/styles/member.css">
+        <link rel="stylesheet" href="/styles/message.css">
+        <link rel="stylesheet" href="/styles/thread.css">
+        <link rel="stylesheet" href="/styles/video.css">
+        <link rel="stylesheet" href="/styles/viewer.css">
+        <link rel="icon" href="/assets/icon.png">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/github-dark-dimmed.min.css">
+    </head>
+    <body>
+        <div id="topbar">
+            <img id="topbar-icon" src="/assets/default-icon.png">
+            <span id="topbar-title">Unknown Server</span>
+        </div>
+
+        <div id="layout">
+            <div id="channel-sidebar"></div>
+
+            <div id="member-sidebar">
+                <span id="member-count">Members - 0</span>
+            </div>
+
+            <div id="server-header">
+                <span id="server-header-name">Unknown Server</span>
+            </div>
+
+            <div id="channel-header" class="text-channel">
+                <div id="channel-header-icon" class="channel-icon mask"></div>
+                <span id="channel-header-name">unknown</span>
+            </div>
+
+            <div id="channel-content"></div>
+        </div>
+
+        <script type="module" src="/scripts/main.mjs"></script>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script>
+    </body>
+</html>

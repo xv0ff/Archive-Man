@@ -1,0 +1,102 @@
+.video-play-button::before,
+.mask {
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.thread-spine {
+    background-color: var(--spine);
+}
+
+.media-viewer-control-button {
+    background-color: var(--main-color-6);
+}
+
+.non-visual-media-item-download {
+    background-color: var(--main-color-5);
+}
+
+.channel .channel-icon,
+.channel .channel-expand-button,
+#channel-header-icon {
+    background-color: var(--main-color-1);
+}
+
+.channel.text .channel-icon,
+#channel-header.text-channel #channel-header-icon {
+    mask-image: url("/assets/text-channel.svg");
+    -webkit-mask-image: url("/assets/text-channel.svg");
+}
+
+.channel.voice .channel-icon,
+#channel-header.voice-channel #channel-header-icon {
+    mask-image: url("/assets/voice-channel.svg");
+    -webkit-mask-image: url("/assets/voice-channel.svg");
+}
+
+.channel.forum .channel-icon,
+#channel-header.forum-channel #channel-header-icon {
+    mask-image: url("/assets/forum-channel.svg");
+    -webkit-mask-image: url("/assets/forum-channel.svg");
+}
+
+.channel-expand-button {
+    mask-image: url("/assets/expand.svg");
+    -webkit-mask-image: url("/assets/expand.svg");
+}
+
+#channel-header.thread-channel #channel-header-icon {
+    mask-image: url("/assets/thread-channel.svg");
+    -webkit-mask-image: url("/assets/thread-channel.svg");
+}
+
+.thread-spine {
+    mask-image: url("/assets/spine.svg");
+    -webkit-mask-image: url("/assets/spine.svg");
+}
+
+.non-visual-media-item-download {
+    mask-image: url("/assets/download.svg");
+    -webkit-mask-image: url("/assets/download.svg");
+}
+
+.video-play-button::before,
+.video-controls-play-button {
+    mask-image: url("/assets/play.svg");
+    -webkit-mask-image: url("/assets/play.svg");
+}
+
+.video-controls-pause-button {
+    mask-image: url("/assets/pause.svg");
+    -webkit-mask-image: url("/assets/pause.svg");
+}
+
+.video-controls-replay-button {
+    mask-image: url("/assets/replay.svg");
+    -webkit-mask-image: url("/assets/replay.svg");
+}
+
+.video-controls-volume-button {
+    mask-image: url("/assets/volume.svg");
+    -webkit-mask-image: url("/assets/volume.svg");
+}
+
+.volume-controls-muted-button {
+    mask-image: url("/assets/muted.svg");
+    -webkit-mask-image: url("/assets/muted.svg");
+}
+
+.video-controls-fullscreen-button {
+    mask-image: url("/assets/fullscreen.svg");
+    -webkit-mask-image: url("/assets/fullscreen.svg");
+}
+
+.video-controls-exit-fullscreen-button {
+    mask-image: url("/assets/exit-fullscreen.svg");
+    -webkit-mask-image: url("/assets/exit-fullscreen.svg");
+}

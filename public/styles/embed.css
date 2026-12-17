@@ -1,0 +1,163 @@
+.message-embed {
+    display: grid;
+
+    width: fit-content;
+    padding: 2px 16px 16px 12px;
+
+    background-color: var(--embed-bg);
+
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--embed-border);
+    border-radius: 4px;
+
+    color: var(--main-color-2);
+
+    overflow-wrap: break-word;
+}
+
+.message-embed-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    max-width: 427px;
+}
+
+.message-embed-grid > * {
+    margin-top: 8px;
+}
+
+.message-embed-grid > *:not(.message-embed-thumbnail):not(.message-embed-image) {
+    grid-column: 1;
+}
+
+.message-embed-margin {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    grid-column: 1;
+}
+
+.message-embed-author-icon {
+    display: block;
+
+    width: 24px;
+    height: 24px;
+
+    margin-right: 8px;
+
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+.message-embed-author-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.message-embed-title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.message-embed-description {
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.message-embed-fields {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 8px;
+
+    grid-column: 1;
+    min-width: 0;
+}
+
+.message-embed-field {
+    min-width: 0;
+    align-self: start;
+}
+
+.message-embed-field-name {
+    margin-bottom: 2px;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+.message-embed-field-value {
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.message-embed-footer {
+    display: flex;
+    align-items: center;
+
+    height: 20px;
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+}
+
+.message-embed-footer-icon {
+    width: 20px;
+    height: 20px;
+
+    margin-right: 8px;
+
+    border-radius: 50%;
+    overflow: clip;
+
+    object-fit: contain;
+}
+
+.message-embed-footer-separator {
+    margin: 0 4px;
+}
+
+.message-embed-image {
+    grid-column: 1 / -1;
+
+    max-width: 427px;
+    max-height: 300px;
+
+    overflow: hidden;
+}
+
+.message-embed-image img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 300px;
+
+    border-radius: 4px;
+    object-fit: contain;
+}
+
+.message-embed-thumbnail {
+    grid-column: 2;
+    grid-row: 1 / span 999;
+
+    max-width: 80px;
+    max-height: 80px;
+
+    margin-left: 16px;
+
+    overflow: hidden;
+}
+
+.message-embed-thumbnail img {
+    display: block;
+
+    max-width: 80px;
+    max-height: 80px;
+
+    border-radius: 3px;
+    object-fit: contain;
+}

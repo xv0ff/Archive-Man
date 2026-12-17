@@ -1,0 +1,247 @@
+.media-viewer {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(0, 0, 0, 0.8);
+
+    color: var(--main-color-3);
+}
+
+.media-viewer-content {
+    position: relative;
+}
+
+.media-viewer-content > img,
+.media-viewer-content > video {
+    display: block;
+
+    max-width: 80vw;
+    max-height: 80vh;
+}
+
+.media-viewer-controls {
+    position: absolute;
+
+    bottom: 0;
+
+    left: 0;
+    right: 0;
+
+    display: flex;
+    align-items: center;
+
+    height: 32px;
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 16px;
+
+    background-color: rgba(0, 0, 0, 0.6);
+
+    pointer-events: all;
+    user-select: none;
+}
+
+.media-viewer-control-button {
+    display: block;
+
+    width: 24px;
+    height: 24px;
+    margin: 0 4px;
+
+    cursor: pointer;
+}
+
+.media-viewer-control-button:hover {
+    background-color: white;
+}
+
+.media-viewer-duration-header {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+
+    height: 12px;
+    margin: 4px;
+
+    font-family: "gg mono";
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 12px;
+}
+
+.media-viewer-duration-separator {
+    margin: 2px;
+}
+
+.media-viewer-duration-bar {
+    position: relative;
+    display: block;
+
+    flex: 1 1 auto;
+
+    height: 6px;
+    margin: 0 8px 0 4px;
+    padding: 0;
+
+    cursor: pointer;
+    pointer-events: all;
+    user-select: none;
+}
+
+.media-viewer-duration-bar:hover .media-viewer-duration-grabber {
+    opacity: 1;
+}
+
+.media-viewer-duration-bar-wrapper {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: var(--media-duration-bar-color-1);
+    border-radius: 4px;
+}
+
+.media-viewer-duration-bar-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    height: 100%;
+
+    border-radius: 4px;
+}
+
+.media-viewer-duration-bar-item.buffer {
+    background-color: var(--media-duration-bar-color-3);
+}
+
+.media-viewer-duration-bar-item.preview {
+    background-color: white;
+}
+
+.media-viewer-duration-bar-item.progress,
+.media-viwer-volume-bar-item.progress {
+    background-color: var(--media-duration-bar-color-2);
+}
+
+.media-viewer-duration-grabber {
+    position: absolute;
+    top: 50%;
+    right: 0;
+
+    width: 10px;
+    height: 10px;
+
+    transform: translate(50%, -50%);
+    border-radius: 50%;
+
+    background-color: var(--media-duration-bar-color-4);
+
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.media-viewer-volume-controls {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.media-viewer-volume-controls:hover .media-viewer-volume-bar {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.media-viewer-volume-bar {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+
+    display: block;
+    width: 14px;
+    height: 100px;
+
+    margin: 0;
+    padding: 0;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.media-viewer-volume-bar-wrapper {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+    width: 14px;
+    height: 80px;
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: visible;
+    border: 4px solid rgba(0, 0, 0, 0.68);
+    background-color: var(--media-duration-bar-color-3);
+    border-radius: 8px;
+
+    pointer-events: auto;
+    user-select: none;
+}
+
+.media-viewer-volume-bar-item {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: visible;
+    background-color: var(--media-duration-bar-color-2);
+    border-radius: 8px;
+
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.media-bar-volume-grabber {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-53%, -50%);
+    z-index: 4;
+
+    display: block;
+    width: 8px;
+    height: 8px;
+
+    margin: 0;
+    padding: 0;
+
+    background-color: var(--media-duration-bar-color-4);
+    border-radius: 50%;
+    transition: transform 0.25s ease-in-out, background-color 0.25s linear;
+
+    cursor: grab;
+}

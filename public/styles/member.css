@@ -1,0 +1,54 @@
+#member-count {
+    width: 236px;
+    height: 40px;
+
+    padding-left: 8px;
+    padding-top: 16px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18px;
+
+    color: var(--main-color-1);
+}
+
+.member {
+    width: 232px;
+    height: 40px;
+
+    padding-left: 8px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.member:hover {
+    background-color: var(--main-bg-3);
+}
+
+.member:hover .member-name {
+    color: var(--main-color-3);
+}
+
+.member-icon {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.member-name {
+    flex: 1;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 16px;
+
+    color: var(--main-color-1);
+}

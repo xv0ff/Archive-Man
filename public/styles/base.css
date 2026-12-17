@@ -1,0 +1,47 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "gg sans", sans-serif;
+
+    user-select: none;
+}
+
+:root {
+    --main-bg-1: oklab(0.298136 0.00109468 -0.00903396);
+    --main-bg-2: oklab(0.322446 0.0015464 -0.0105554);
+    --main-bg-3: oklab(0.390044 0.00129383 -0.0103531);
+    --main-bg-4: oklab(0.35104 0.00129383 -0.0103531);
+
+    --non-visual-media-bg: oklab(0.350185 0.00197871 -0.0120009);
+
+    --main-color-1: oklab(0.68759 0.00173888 -0.0100746);
+    --main-color-2: oklab(0.964427 0.000418067 -0.00125384);
+    --main-color-3: oklab(0.999994 0.0000455678 0.0000200868);
+    --main-color-4: oklab(0.745443 0.00131971 -0.00849813);
+    --main-color-5: oklab(0.826944 0.000525266 -0.00561434);
+    --main-color-6: oklab(0.895351 0.00118113 -0.00387758);
+
+    --global-mention-bg: oklab(0.780873 0.0514458 0.159034 / 0.0784314);
+    --global-mention-border: oklab(0.819319 0.0328592 0.157656);
+    --mention-bg: oklab(0.57742 0.0140622 -0.208604 / 0.239216);
+    --mention: oklab(0.884457 0.00412238 -0.0561052);
+
+    --border: oklab(0.678923 0.00325415 -0.0111644 / 0.121569);
+    
+    --embed-bg: oklab(0.350185 0.001979 -0.012001);
+    --embed-border: oklab(0.678923 0.00325415 -0.0111644 / 0.2);
+
+    --scrollbar-color-1: rgba(255, 255, 255, 0.2);
+    --scrollbar-color-2: rgba(255, 255, 255, 0.3);
+
+    --media-duration-bar-color-1: rgba(201, 202, 206, 0.3);
+    --media-duration-bar-color-2: rgb(88, 101, 242);
+    --media-duration-bar-color-3: rgb(255, 255, 255, 0.3);
+    --media-duration-bar-color-4: rgb(70, 84, 192);
+
+    --timestamp: oklab(0.700617 0.00173205 -0.0100245);
+    --spine: oklab(0.469892 0.00272758 -0.014213);
+    --hyperlink: oklab(0.743571 -0.0318744 -0.115154);
+}

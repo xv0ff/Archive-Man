@@ -1,0 +1,42 @@
+#server-header-name {
+    height: 32px;
+
+    padding: 0 8px;
+    margin-left: -8px;
+
+    display: flex;
+    align-items: center;
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+
+    border-radius: 8px;
+
+    color: var(--main-color-2);
+
+    cursor: pointer;
+}
+
+#server-header-name:hover {
+    background-color: var(--main-bg-4);
+}
+
+#channel-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#channel-header-icon {
+    width: 20px;
+    height: 20px;
+}
+
+#channel-header-name {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+
+    color: var(--main-color-2);
+}
