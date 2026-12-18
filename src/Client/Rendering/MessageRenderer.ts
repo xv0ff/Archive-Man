@@ -255,7 +255,6 @@ export class MessageRenderer {
 
             const messageEmbedAuthorName = document.createElement("div");
             messageEmbedAuthorName.className = "message-embed-author-name";
-            messageEmbedAuthorName.textContent = embedData.author.name;
             messageEmbedMargin.append(messageEmbedAuthorName);
 
             if (embedData.author.url) {
