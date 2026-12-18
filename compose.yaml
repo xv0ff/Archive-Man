@@ -16,7 +16,7 @@ services:
       POSTGRES_USER: ${POSTGRESQL_USER}
       POSTGRES_PASSWORD: ${POSTGRESQL_PASSWORD}
     volumes:
-      - archive-db:/var/lib/postgresql
+      - archive-man-db:/var/lib/postgresql
       - ./database/Schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
@@ -25,4 +25,4 @@ services:
       retries: 10
 
 volumes:
-  archive-db:
+  archive-man-db:
