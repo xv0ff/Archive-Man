@@ -15,7 +15,7 @@ export const ArchivesOptions = [
                 name: "server_id",
                 description: "The server ID associated with the saved archive.",
                 type: ApplicationCommandOptionType.String,
-                required: true
+                required: false
             },
             {
                 name: "format",

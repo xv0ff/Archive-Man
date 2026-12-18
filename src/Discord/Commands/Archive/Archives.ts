@@ -1,6 +1,7 @@
 import {
     type ChatInputCommandInteraction,
-    MessageFlags
+    MessageFlags,
+    PermissionFlagsBits
 } from "discord.js";
 
 import type { Command } from "../Command.js";
@@ -28,7 +29,17 @@ export default {
 
         if (!guild) {
             const embed = iclient.embeds.makeArchivesInvalidGuild();
-            interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+            await interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+
+            return;
+        }
+
+        const user = await guild.members.fetch(interaction.user);
+        const isAdmin = user.permissions.has(PermissionFlagsBits.Administrator);
+        
+        if (!isAdmin) {
+            const embed = iclient.embeds.makeUserNoPermissions();
+            await interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
 
             return;
         }

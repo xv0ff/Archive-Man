@@ -16,7 +16,6 @@ export default {
     data: {
         name: "archive",
         description: "Archive server content including metadata, messages, media, and/or members.",
-        defaultMemberPermissions: PermissionFlagsBits.Administrator,
         dmPermission: false,
         options: ArchiveOptions
     },
@@ -27,6 +26,16 @@ export default {
 
         if (!guild) {
             const embed = iclient.embeds.makeArchiveNotInGuild();
+            await interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+
+            return;
+        }
+
+        const user = await guild.members.fetch(interaction.user);
+        const isAdmin = user.permissions.has(PermissionFlagsBits.Administrator);
+        
+        if (!isAdmin) {
+            const embed = iclient.embeds.makeUserNoPermissions();
             await interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
 
             return;

@@ -33,4 +33,7 @@ export interface EmbedFactories {
     makeArchivesInvalidGuild: () => EmbedBuilder;
     makeArchivesDownload: (url: string, expiresAt: number) => EmbedBuilder;
     makeArchivesDeleteDone: (guildId: string) => EmbedBuilder;
+
+    makeBotNoPermissions: () => EmbedBuilder;
+    makeUserNoPermissions: () => EmbedBuilder;
 }
