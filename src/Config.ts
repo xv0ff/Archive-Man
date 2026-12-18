@@ -1,5 +1,10 @@
 import { z } from "zod";
+import { loadEnvFile } from "node:process";
 import { Logger } from "./Util/Util.js";
+
+try {
+    loadEnvFile();
+} catch { }
 
 const ConfigSchema = z.object({
     BOT_TOKEN: z.string().min(1),
