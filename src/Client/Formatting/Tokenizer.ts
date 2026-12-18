@@ -86,63 +86,48 @@ export class Tokenizer {
     }
 
     private tokenizeBold(): TextToken | BoldToken {
-        if (this.findDelimiter("**", this.position += 2) === -1)
-            return this.tokenizeLiteral(this.position - 2);
-
-        this.bold = !this.bold;
-
-        return {
-            type: TokenType.Bold,
-            opening: this.bold
-        };
+        return this.tokenizeContainer<BoldToken>(
+            "**",
+            () => this.bold,
+            (value) => this.bold = value,
+            (opening) => ({ type: TokenType.Bold, opening })
+        );
     }
 
     private tokenizeItalic(): TextToken | ItalicToken {
-        if (this.findDelimiter(this.peek(), this.position += 1) === -1)
-            return this.tokenizeLiteral(this.position - 1);
-
-        this.italic = !this.italic;
-        
-        return {
-            type: TokenType.Italic,
-            opening: this.italic
-        };
+        return this.tokenizeContainer<ItalicToken>(
+            this.peek(),
+            () => this.italic,
+            (value) => this.italic = value,
+            (opening) => ({ type: TokenType.Italic, opening })
+        );
     }
 
     private tokenizeUnderline(): TextToken | UnderlineToken {
-        if (this.findDelimiter("__", this.position += 2) === -1)
-            return this.tokenizeLiteral(this.position - 2);
-
-        this.underline = !this.underline;
-        
-        return {
-            type: TokenType.Underline,
-            opening: this.underline
-        };
+        return this.tokenizeContainer<UnderlineToken>(
+            "__",
+            () => this.underline,
+            (value) => this.underline = value,
+            (opening) => ({ type: TokenType.Underline, opening })
+        );
     }
 
     private tokenizeStrikethrough(): TextToken | StrikethroughToken {
-        if (this.findDelimiter("~~", this.position += 2) === -1)
-            return this.tokenizeLiteral(this.position - 2);
-
-        this.strikethrough = !this.strikethrough;
-
-        return {
-            type: TokenType.Strikethrough,
-            opening: this.strikethrough
-        };
+        return this.tokenizeContainer<StrikethroughToken>(
+            "~~",
+            () => this.strikethrough,
+            (value) => this.strikethrough = value,
+            (opening) => ({ type: TokenType.Strikethrough, opening })
+        );
     }
 
     private tokenizeSpoiler(): TextToken | SpoilerToken {
-        if (this.findDelimiter("||", this.position += 2) === -1)
-            return this.tokenizeLiteral(this.position - 2);
-
-        this.spoiler = !this.spoiler;
-
-        return {
-            type: TokenType.Spoiler,
-            opening: this.spoiler
-        };
+        return this.tokenizeContainer<SpoilerToken>(
+            "||",
+            () => this.spoiler,
+            (value) => this.spoiler = value,
+            (opening) => ({ type: TokenType.Spoiler, opening })
+        );
     }
 
     private tokenizeInlineCode(): TextToken | InlineCodeToken {
@@ -377,6 +362,22 @@ export class Tokenizer {
             type: TokenType.Text,
             value: this.input.slice(start, this.position)
         }
+    }
+
+    private tokenizeContainer<T extends Token>(
+        delimiter: string,
+        getState: () => boolean,
+        setState: (value: boolean) => void,
+        createToken: (opening: boolean) => T
+    ): TextToken | T {
+        this.position += delimiter.length;
+
+        if (!getState() && this.findDelimiter(delimiter) === -1)
+            return this.tokenizeLiteral(this.position - delimiter.length);
+
+        const opening = !getState();
+        setState(opening);
+        return createToken(opening);
     }
 
     private findDelimiter(delimiter: string, start = this.position): number {

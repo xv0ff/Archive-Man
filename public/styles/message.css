@@ -65,9 +65,33 @@
     background-color: var(--mention-bg);
     color: var(--mention);
 
-    font-size: 1em;
+    font-size: 16px;
     font-weight: 500;
-    line-height: inherit;
+    line-height: 22px;
+}
+
+.message .spoiler {
+    display: inline;
+    border-radius: 4px;
+
+    background-color: var(--spoiler-bg-1);
+    color: transparent;
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition: background-color 0.2s ease;
+}
+
+.message .spoiler.revealed {
+    background-color: var(--spoiler-bg-2);
+    color: var(--main-color-2);
+
+    user-select: text;
 }
 
 .message-author-icon {

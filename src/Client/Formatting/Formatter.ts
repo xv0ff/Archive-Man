@@ -127,6 +127,11 @@ export class Formatter {
     private formatSpoiler(): HTMLSpanElement {
         const spoilerElement = document.createElement("span");
         spoilerElement.className = "spoiler";
+
+        spoilerElement.addEventListener("click", () => {
+            spoilerElement.classList.add("revealed");
+        }, { once: true });
+
         return spoilerElement;
     }
 
